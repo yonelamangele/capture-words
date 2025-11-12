@@ -1,5 +1,55 @@
 <template>
-    <div class="contact-section container">
+  <div class="contact">
+    <div id="nav1">
+      <ul class="nav nav-pills" id="navbar">
+        <div class="cw-logo">
+          <img :src="logoUrl" alt="logo" class="logo"/>
+        </div>
+            
+        <!-- Desktop Menu -->
+        <div class="nav-items">
+          <li class="nav-item" @click="closeMenu"><a class="nav-link" href="/"> Home </a></li>
+          <li class="nav-item" @click="closeMenu"><a class="nav-link" href="/about"> About Us </a></li>
+          <li class="nav-item" @click="closeMenu"><a class="nav-link" href="/productsView"> Products </a></li>
+          <li class="nav-item" @click="closeMenu"><a class="nav-link" href="/contactView"> Contact Us </a></li>
+        </div>
+            
+        <!-- Shopping Cart Icon -->
+        <span class="material-symbols-outlined cart"> shopping_cart </span>
+            
+        <!-- Menu Toggle Icons -->
+        <span class="material-symbols-outlined open" @click="toggleMenu" id="menuIcon" v-if="!isMenuOpen"> menu </span>
+        <span class="material-symbols-outlined close" @click="closeMenu" id="closingIcon" v-else> close </span>
+      </ul>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="nav2" v-show="isMenuOpen">
+      <ul id="navbar2">
+        <div class="nav-items2">
+          <li class="nav-item" @click="closeMenu"> <a class="nav-link" href="/"> Home </a> </li>
+          <li class="nav-item" @click="closeMenu"> <a class="nav-link" href="/about"> About Us </a> </li>
+          <li class="nav-item" @click="closeMenu"> <a class="nav-link" href="/productsView"> Products </a> </li>
+          <li class="nav-item" @click="closeMenu"> <a class="nav-link" href="/contactView"> Contact Us </a> </li>
+        </div>
+      </ul>
+    </div>
+
+
+
+  
+  
+  
+  </div>
+    
+  
+  
+  
+  
+  
+  
+  
+  <!-- <div class="contact-section container">
       <section class="contact-content">
         <div class="info-header text-center">
             <h2 class="main-title mt-4 mb-4"> Reach out to us </h2>
@@ -77,21 +127,182 @@
           </div>
         </div>
       </section>
-    </div>
+    </div> -->
 </template>
   
 <script>
   export default {
+    data() {
+      return {
+        logoUrl: 'https://yonelamangele.github.io/Capstone-Project/images/logo.png',
+        isMenuOpen: false
+      }
+    },
+    
     methods: {
-      handleSubmit() {
-        this.$refs.contactForm.submit();
+      toggleMenu() {
+        this.isMenuOpen = !this.isMenuOpen;
+      },
+      closeMenu() {
+        this.isMenuOpen = false;
       }
     }
+    
+    
+    
+    
+    
+    // methods: {
+    //   handleSubmit() {
+    //     this.$refs.contactForm.submit();
+    //   }
+    // }
   }
 </script>
 
 <style scoped>
-    @keyframes swing {
+  .contact {
+    background-color: brown;
+    min-height: 100vh
+  }
+  
+  #nav1 {
+    font-family: "Rubik Glitch", system-ui;
+    padding: 0 1em
+  }
+
+  #nav2 {
+    font-family: "Rubik Glitch", system-ui;
+  }
+  
+  a {
+    font-size: 1.6cqi;
+    color: #ffffff;
+  }
+  
+  .cw-logo {
+    margin: 0 1em;
+  }
+  
+  .logo {
+    height: 10cqi;
+    min-height: 5em;
+  }
+  
+  #navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #navbar2 {
+    list-style: none;
+    padding-left: 0;
+  }
+  
+  .nav-items {
+    display: flex;
+    padding-right: 1.5cqi;
+    place-items: center;
+  }
+  
+  .nav-items2 {
+    display: none
+  }
+  
+  .nav-items2 li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .cart {
+    place-content: center;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    margin: 0 1rem;
+  }
+  
+  .open {
+    place-content: center;
+    margin-right: 8px;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    margin: 0 1rem;
+    display: none
+  }
+  
+  .close {
+    place-content: center;
+    margin-right: 8px;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    display: none
+  }
+  
+  @media screen and (max-width: 600px) {
+    #navbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-items {
+      display: none;
+    }
+    
+    .nav-items2 {
+      display: block;
+    }
+
+    .open {
+      display: block;
+      position: absolute;
+      right: 0.05em;
+      cursor: pointer;
+      margin: 0 0 0 1rem
+    }
+        
+    .close {
+      display: block;
+      position: absolute;
+      right: 0.05em;
+      cursor: pointer;
+      margin: 0 0 0 1rem
+    }
+
+    .cart {
+      display: none
+    }
+    
+    a {
+      font-size: 1em
+    }
+  }
+
+  @media screen and (max-width: 396px) {
+    #nav2 {
+      display: block;
+    }
+        
+    .nav-items2 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+
+
+
+
+
+
+
+    /* @keyframes swing {
         20% {
             transform: rotate3d(0,0,1,10deg);
         }
@@ -115,7 +326,6 @@
     }
     
     .contact-section {
-        /* padding: 20px; */
         font-family: "Rubik Glitch", system-ui;
         font-size: larger;
     }
@@ -127,10 +337,6 @@
     .intro-text {
         font-size: 1.25rem;
     }
-    
-    /* .details {
-        text-align: center;
-    } */
     
     .contact-row {
         display: flex;
@@ -155,13 +361,7 @@
     .icon {
         font-size: 30px;
         margin-right: 15px;
-        /* color: #B23C5A; */
     }
-    
-    /* .details p {
-        margin: 5px 0;
-        color: #83334A;
-    } */
     
     .address-link, .email-link, .social-link {
         color: white;
@@ -211,9 +411,5 @@
         background-color: white;
         color: #383838;
         border: solid 2px #383838;
-    }
-    
-    /* .gang {
-        text-align: center;
     } */
 </style>

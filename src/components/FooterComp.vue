@@ -4,7 +4,7 @@
     <a href="https://www.linkedin.com/in/yonela-mangele-125044316/" target="_blank"> <i class="fa-brands fa-linkedin fa-2x"></i> </a>
   </div>
   <div class="add">
-    © 2024 Capture Words | All rights reserved.
+    © 2025 Capture Words | All rights reserved.
   </div>
 </template>
 
@@ -16,7 +16,7 @@ export default {
 
 <style scoped>
   a {
-    color: white;
+    /* color: white; */
     margin: 10px;
   }
   
